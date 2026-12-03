@@ -516,5 +516,12 @@
     "resetAt": "2026-12-09T18:00:06-05:00",
     "planCostMonthlyUsd": 20,
     "source": "automatically read from Codex CLI usage status"
+  },
+  {
+    "observedAt": "2026-12-03T18:00:36-05:00",
+    "remainingPercent": 100,
+    "resetAt": "2026-12-10T18:00:36-05:00",
+    "planCostMonthlyUsd": 20,
+    "source": "automatically read from Codex CLI usage status"
   }
 ]
