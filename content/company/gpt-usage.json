@@ -1,7 +1,7 @@
 {
-  "observedAt": "2026-12-26T18:14:48-05:00",
-  "remainingPercent": 82,
-  "resetAt": "2027-01-01T18:41:33-05:00",
+  "observedAt": "2026-12-28T18:05:21-05:00",
+  "remainingPercent": 98,
+  "resetAt": "2027-01-04T08:55:29-05:00",
   "planCostMonthlyUsd": 20,
   "source": "automatically read from Codex CLI usage status"
 }
