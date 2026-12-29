@@ -90,6 +90,10 @@ export interface ResultStep {
   heading: string;
   /** Ben's opinion from experience, never a claim with a source (2026-12-29). */
   warning?: string;
+  /** What goes wrong first, in his words. */
+  why?: string;
+  /** What a move needs, never how Ben does it: the method stays private. Opens on a tap. */
+  inPlace?: { title: string; lines: readonly string[]; after: string };
   first: string;
   wait: string;
   caseTitle: string;
@@ -199,6 +203,12 @@ export const RESULT_STEPS: readonly ResultStep[] = [
     situation: W["choice.moving-off"],
     heading: W["moving-off.heading"],
     warning: W["big-bang"],
+    why: W["big-bang.why"],
+    inPlace: {
+      title: W["in-place.title"],
+      lines: [W["in-place.1"], W["in-place.2"], W["in-place.3"], W["in-place.4"], W["in-place.5"]],
+      after: W["in-place.after"]
+    },
     first: W["moving-off.first"],
     wait: W["moving-off.wait"],
     caseTitle: W["moving-off.caseTitle"],

@@ -273,6 +273,32 @@
   color: var(--body);
 }
 
+.page .inPlace {
+  max-width: 46em;
+  margin-top: 18px;
+}
+
+.page .inPlace summary {
+  padding: 11px 0;
+  color: var(--accent-text-on-tint);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page .inPlace p {
+  margin-top: 12px;
+  color: var(--body);
+}
+
+.page .inPlace ul {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding-left: 22px;
+  color: var(--body);
+}
+
 .page .plain {
   max-width: 44em;
   margin-top: 12px;

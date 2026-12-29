@@ -60,6 +60,7 @@ function Result({ step }: { step: ResultStep }) {
         {step.heading}
       </h2>
       {step.warning ? <p className={styles.plain}>{step.warning}</p> : null}
+      {step.why ? <p className={styles.aside}>{step.why}</p> : null}
       <div className={styles.sort}>
         <div className={styles.first}>
           <h3>{labels.first}</h3>
@@ -70,6 +71,17 @@ function Result({ step }: { step: ResultStep }) {
           <p>{step.wait}</p>
         </div>
       </div>
+      {step.inPlace ? (
+        <details className={styles.inPlace}>
+          <summary>{step.inPlace.title}</summary>
+          <ul>
+            {step.inPlace.lines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <p>{step.inPlace.after}</p>
+        </details>
+      ) : null}
       <div className={styles.case}>
         <h3>{step.caseTitle}</h3>
         <p>{step.caseText}</p>
