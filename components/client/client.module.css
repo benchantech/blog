@@ -380,6 +380,12 @@
   color: var(--accent-on-dark);
 }
 
+.page .idea {
+  margin-bottom: 8px;
+  color: var(--accent-on-dark);
+  font-weight: 500;
+}
+
 .page .lede {
   max-width: 36em;
   margin-top: 18px;

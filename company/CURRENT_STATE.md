@@ -24,7 +24,7 @@ The company should use ChatGPT as the primary cognitive and editorial workforce,
 
 ## Current public positioning
 
-Ben Chan is an independent technology consultant, and `/` says so. Ben Chan Tech is also a live operating experiment, at `/experiments/20-dollar-company`.
+Ben Chan is an independent legacy system migration consultant, and `/` says so. Ben prepares and teaches the client's team; the team carries out the migration. Ben Chan Tech is also a live operating experiment, at `/experiments/20-dollar-company`.
 
 The experiment's central question is how much real company work can move from human execution to AI execution while human judgment, provenance, authorship, and accountability remain intact.
 

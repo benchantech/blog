@@ -7,9 +7,11 @@
  * WHERE THE CLAIMS COME FROM. The cases are Ben's own, told without client
  * names: failed payments and the stock error are the Developer Forward Lite and
  * inventory records already in this repository; build or buy is question page
- * case 18; the old system and the supply chain company were given by Ben on
- * 2026-12-29. The Upwork figures are the profile as it stood in September 2026,
- * and the page says so. Do not add a case, a figure or a client name that Ben
+ * case 18; the migration, the old system and the supply chain company were given
+ * by Ben on 2026-12-29. In the migration, Ben wrote the checklist and helped the
+ * team with testing and the switch. The kinds of system are from that migration,
+ * the inventory record, and Developer Forward Lite cases 2 and 3. The Upwork
+ * figures are the profile as it stood in September 2026, and the page says so. Do not add a case, a figure or a client name that Ben
  * has not given.
  *
  * WHAT THE PAGE PROMISES, AND WHAT IT DOES NOT. Ben answers every reasonable
@@ -22,14 +24,17 @@ export const CLIENT_EMAIL = "ben@benchantech.com";
 /** The pages this module speaks for. The chrome reads it to pick their stamp. */
 export const CLIENT_PAGE_PATHS = ["/", "/contact"] as const;
 
+/** What Ben does, in the words a buyer looks for. It sits under the name on every page. */
+export const CLIENT_TAGLINE = "Legacy System Migration Consultant";
+
 export const HOW_I_WORK_ID = "how-i-work";
 
 export const CLIENT_METADATA = {
   siteName: "BenChanTech",
   home: {
-    title: "Ben Chan, independent technology consultant | BenChanTech",
+    title: "Legacy System Migration Consultant | Ben Chan, BenChanTech",
     description:
-      "Find out what to fix now and what can wait. Write two lines to Ben Chan, an independent technology consultant who answers every reasonable email."
+      "Independent legacy system migration consultant. I get your team ready to migrate, test and verify the move themselves, and I answer every reasonable email."
   },
   contact: {
     title: "Write to Ben Chan | BenChanTech",
@@ -96,21 +101,22 @@ export const CLIENT_HOME = {
     why: "why",
     between: ", and ",
     whyNot: "why not",
-    after: "? I ask both before you spend on a fix."
+    after: "? I ask both before you spend."
   },
-  heading: "Find out what to fix now and what can wait",
-  intro: "I’m Ben Chan, an independent technology consultant. It’s just me.",
+  heading: "Find out what to move, fix or leave for now",
+  intro: "I’m Ben Chan, and it’s just me. I get your team ready to migrate, test and verify the move themselves.",
   promise: "Write me two lines. I answer every reasonable email, even if briefly.",
-  record: "58 jobs on Upwork · 5.0 from 26 reviews",
+  record: "58 jobs on Upwork, rated 5.0 from 26 reviews. Many of those clients ran very different systems, so I can learn both your old one and your new one.",
   question: "What’s going on?",
   choices: [
+    { to: "moving-off", label: "We need to move off an old system" },
+    { to: "old-system", label: "We still depend on an old system nobody understands" },
     { to: "breaking", label: "Something keeps breaking" },
-    { to: "old-system", label: "We depend on an old system nobody understands" },
     { to: "build-or-buy", label: "We’re about to build, buy or bring in AI" },
-    { to: "one-person", label: "One person holds it all, or has left" },
-    { to: "scattered", label: "Our expertise is scattered and hard to find" }
+    { to: "one-person", label: "One person holds it all, or has left" }
   ] satisfies readonly Choice[],
   otherChoices: [
+    { to: "scattered", label: "Our expertise is hard to find" },
     { to: "not-sure", label: "I’m not sure" },
     { to: "on-call", label: "I need someone on call or every week" }
   ] satisfies readonly Choice[],
@@ -159,8 +165,9 @@ export const CLIENT_HOME = {
     promise: "The email opens already started, so you only fill in the blanks."
   },
   howIWork: {
+    idea: "Knowledge compounding",
     heading: "What you learn should keep adding up",
-    lede: "If we do work together, it goes in this order.",
+    lede: "If we do work together, it goes in this order. In a migration, I don’t carry out the move. Your team does, once they’re ready.",
     steps: [
       {
         title: "Triage",
@@ -168,11 +175,11 @@ export const CLIENT_HOME = {
       },
       {
         title: "Fix",
-        body: "I deal with the urgent part first, and write down how your business works and why."
+        body: "We deal with the urgent part first, and I write down how your business works and why."
       },
       {
         title: "Teach",
-        body: "I learn your business like a language, then tutor your people until they’re fluent."
+        body: "I learn your business like a language, then teach your team a tried method: how to set up, test and verify the work themselves."
       },
       {
         title: "Leave",
@@ -187,8 +194,9 @@ export const CLIENT_HOME = {
     heading: "It’s just me",
     portraitAlt: "Ben Chan",
     body: [
+      "A migration takes someone who can understand both sides. My past clients ran e-commerce admin, stock and payment systems, and a mobile app fed by other companies’ product data.",
       "I’ve been programming for about 35 years, working through Upwork for more than 10, and teaching violin in public since 2007. I’m also conversant and literate in Mandarin, thanks in large part to a good tutor.",
-      "I work with independent experts, and with companies that run on what a few people know. If you’re wondering whether your problem is worth an email, send it."
+      "I work with companies that depend on old systems or on what a few people know, and with independent experts. If you’re wondering whether your problem is worth an email, send it."
     ]
   },
   sourceNote: {
@@ -223,6 +231,25 @@ export const QUESTION_STEPS: readonly QuestionStep[] = [
 ];
 
 export const RESULT_STEPS: readonly ResultStep[] = [
+  {
+    kind: "result",
+    id: "moving-off",
+    from: null,
+    situation: "You need to move off an old system",
+    heading: "Get your team ready before you switch",
+    first: "What the new system must do on day one, and how your team will check that it does.",
+    wait: "Anything you don’t need on day one. The whole move may be able to wait too, if the old system still does its job.",
+    caseTitle: "A fairly smooth switch, with rough weeks around it",
+    caseBody: [
+      {
+        text: "Before AI, we moved from an old e-commerce admin system to a new one. I wrote the checklist and helped the team test and switch over. The new build had problems for several weeks before the switch and a few weeks after. The switch itself went fairly smoothly, and the contract for the old system was formally ended."
+      }
+    ],
+    action: "Tell Ben what we’re moving off",
+    email: startedEmail("We need to move off an old system", "We need to move off an old system."),
+    promise: "Not sure you need to move yet? Say so. I answer every reasonable email myself, even if briefly.",
+    aside: "I’ve done this work by hand, so I know what your team will face. I don’t offer the hands-on move now. I get your people ready to make it themselves."
+  },
   {
     kind: "result",
     id: "breaking-now",

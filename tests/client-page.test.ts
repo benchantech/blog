@@ -99,6 +99,15 @@ test("the header menu leads to the client pages and one way to write", () => {
   assert.equal(header.split("writeToBenCta.href").length - 1, 2, "desktop and mobile both carry it");
 });
 
+test("the page says who makes the move, and tells the rough weeks of the migration", () => {
+  assert.match(CLIENT_HOME.howIWork.lede, /I don’t carry out the move/);
+  const migration = RESULT_STEPS.find((step) => step.id === "moving-off");
+  assert.ok(migration, "the migration answer is gone");
+  const told = migration.caseBody.map((part) => part.text).join(" ");
+  assert.match(migration.aside ?? "", /I don’t offer the hands-on move/);
+  assert.match(told, /problems for several weeks/, "the case hides the rough weeks");
+});
+
 test("the steps still work without script", () => {
   const css = read("components/client/client.module.css");
   assert.ok(css.includes("[data-step]:target"), "the no-script view lost its :target rule");

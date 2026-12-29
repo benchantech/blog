@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MobileMenuShell } from "@/components/MobileMenuShell";
 import { cx } from "@/components/provenance/cx";
+import { CLIENT_TAGLINE } from "@/content/client-page";
 import { clientNav, publicLessonZeroCta, writeToBenCta, type NavItem } from "@/content/nav";
 import styles from "./SiteHeader.module.css";
 
@@ -95,7 +96,7 @@ export function SiteHeader() {
         </span>
         <span>
           BenChanTech{" "}
-          <small className="brand-tagline">Knowledge compounding</small>
+          <small className="brand-tagline">{CLIENT_TAGLINE}</small>
         </span>
       </Link>
 

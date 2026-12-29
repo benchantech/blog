@@ -311,12 +311,6 @@ main {
   border-radius: var(--radius-row);
 }
 
-@media (max-width: 350px) {
-  .brand-tagline {
-    white-space: normal;
-  }
-}
-
 .brand-mark img {
   display: block;
   width: 100%;
@@ -1159,6 +1153,11 @@ main {
 
   .desktop-nav {
     display: none;
+  }
+
+  .brand-tagline {
+    margin-top: 4px;
+    white-space: normal;
   }
 
   .brand-mark {

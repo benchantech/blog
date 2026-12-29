@@ -62,6 +62,7 @@ export default function Home() {
       </section>
 
       <section className={cx(styles.band, styles.ink)} id={HOW_I_WORK_ID}>
+        <p className={styles.idea}>{howIWork.idea}</p>
         <h2>{howIWork.heading}</h2>
         <p className={styles.lede}>{howIWork.lede}</p>
         <Steps steps={howIWork.steps} />
