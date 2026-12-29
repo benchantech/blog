@@ -31,14 +31,8 @@ function Choices({ choices }: { choices: readonly Choice[] }) {
 function Moves({ from }: { from: string | null }) {
   return (
     <p className={styles.moves}>
-      {from ? (
-        <>
-          <a href={`#${from}`}>{labels.back}</a>
-          <a href={`#${START}`}>{labels.startOver}</a>
-        </>
-      ) : (
-        <a href={`#${START}`}>{labels.chooseElse}</a>
-      )}
+      {from ? <a href={`#${from}`}>{labels.back}</a> : null}
+      <a href={`#${START}`}>{labels.startOver}</a>
     </p>
   );
 }
@@ -65,6 +59,7 @@ function Result({ step }: { step: ResultStep }) {
       <h2 id={`h-${step.id}`} tabIndex={-1}>
         {step.heading}
       </h2>
+      {step.warning ? <p className={styles.plain}>{step.warning}</p> : null}
       <div className={styles.sort}>
         <div className={styles.first}>
           <h3>{labels.first}</h3>
@@ -77,18 +72,9 @@ function Result({ step }: { step: ResultStep }) {
       </div>
       <div className={styles.case}>
         <h3>{step.caseTitle}</h3>
-        <p>
-          {step.caseBody.map((part, index) => (
-            <span key={part.text}>
-              {index > 0 ? " " : null}
-              {part.label ? <b>{part.label}</b> : null}
-              {part.label ? " " : null}
-              {part.text}
-            </span>
-          ))}
-        </p>
+        <p>{step.caseText}</p>
       </div>
-      <WriteToBen action={step.action} email={step.email} promise={step.promise} />
+      <WriteToBen email={step.email} />
       {step.aside ? <p className={styles.aside}>{step.aside}</p> : null}
       <Moves from={step.from} />
     </section>
@@ -133,12 +119,8 @@ export function Triage() {
         <h2 id={`h-${onCall.id}`} tabIndex={-1}>
           {onCall.heading}
         </h2>
-        {onCall.body.map((line) => (
-          <p className={styles.plain} key={line}>
-            {line}
-          </p>
-        ))}
-        <WriteToBen action={onCall.action} email={onCall.email} promise={onCall.promise} />
+        <p className={styles.plain}>{onCall.body}</p>
+        <WriteToBen email={onCall.email} />
         <Moves from={null} />
       </section>
     </TriageSteps>

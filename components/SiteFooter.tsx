@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ByRoute } from "@/components/ByRoute";
 import { CLIENT_PAGE_PATHS } from "@/content/client-page";
+import { CLIENT_WORDS } from "@/content/client-words";
 import { footerClientNav, footerDoors, publicLessonZeroCta, researchNav, type NavItem } from "@/content/nav";
 import { stampLabel } from "@/lib/approval-state";
 
@@ -87,12 +88,12 @@ export function SiteFooter() {
 
       <div className="footer-groups">
         <FooterGroup
-          label="FOR CLIENTS"
+          label={CLIENT_WORDS["footer.clients"]}
           ariaLabel="Client links"
           items={[...footerClientNav, ...(publicLessonZeroCta ? [publicLessonZeroCta] : [])]}
         />
-        <FooterGroup label="PUBLISHED WORK" ariaLabel="Published work" items={researchNav} />
-        <FooterGroup label="ELSEWHERE" ariaLabel="The four destinations" items={footerDoors} />
+        <FooterGroup label={CLIENT_WORDS["footer.published"]} ariaLabel="Published work" items={researchNav} />
+        <FooterGroup label={CLIENT_WORDS["footer.elsewhere"]} ariaLabel="The four destinations" items={footerDoors} />
         <nav className="footer-group" aria-label="Legal and company information">
           <p className="footer-group-label">LEGAL</p>
           {legalLinks.map((link) => (

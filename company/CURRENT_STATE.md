@@ -10,7 +10,7 @@
 - It opens with a decision tree, and every result ends in an email already started to `ben@benchantech.com`.
 - Ben answers every reasonable email sent to that address, even briefly. No speed is promised.
 - `/contact` makes the same promise.
-- The copy for both pages is in `content/client-page.ts`.
+- Every line on both pages is in `content/client-words.ts`, once each; `content/client-page.ts` says where each goes.
 - The header carries the client menu, and the footer carries every link the header used to.
 - The wording of `/` and `/contact` waits for Ben's stamp: `approvalState.clientPagesStamp`.
 

@@ -40,17 +40,44 @@ function Steps({ steps }: { steps: readonly { title: string; body: string }[] })
   );
 }
 
+/** Puts the first "why" and the first "why not" in the colours of their forks. */
+function LogoMeaning({ text }: { text: string }) {
+  let why = false;
+  let whyNot = false;
+  return text.split(/\b(why not|why)\b/i).map((part, index) => {
+    const word = part.toLowerCase();
+    if (word === "why" && !why) {
+      why = true;
+      return <b className={styles.why} key={index}>{part}</b>;
+    }
+    if (word === "why not" && !whyNot) {
+      whyNot = true;
+      return <b className={styles.whyNot} key={index}>{part}</b>;
+    }
+    return part;
+  });
+}
+
+/** A line with one phrase linked, or the whole line if the phrase isn't in it. */
+function LinkedLine({ text, linked, href }: { text: string; linked: string; href: string }) {
+  const at = text.indexOf(linked);
+  if (at === -1) return <Link href={href}>{text}</Link>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <Link href={href}>{linked}</Link>
+      {text.slice(at + linked.length)}
+    </>
+  );
+}
+
 export default function Home() {
-  const { logoMeaning, afterYouWrite, howIWork, about, sourceNote } = CLIENT_HOME;
+  const { logoMeaning, promise, afterYouWrite, howIWork, about, sourceNote } = CLIENT_HOME;
 
   return (
     <div className={styles.page}>
       <p className={styles.meaning}>
-        {logoMeaning.before}
-        <b className={styles.why}>{logoMeaning.why}</b>
-        {logoMeaning.between}
-        <b className={styles.whyNot}>{logoMeaning.whyNot}</b>
-        {logoMeaning.after}
+        <LogoMeaning text={logoMeaning} />
       </p>
 
       <Triage />
@@ -58,7 +85,7 @@ export default function Home() {
       <section className={cx(styles.band, styles.tint)}>
         <h2>{afterYouWrite.heading}</h2>
         <Steps steps={afterYouWrite.steps} />
-        <WriteToBen action={afterYouWrite.action} email={GENERAL_EMAIL} promise={afterYouWrite.promise} />
+        <WriteToBen email={GENERAL_EMAIL} note={afterYouWrite.note} />
       </section>
 
       <section className={cx(styles.band, styles.ink)} id={HOW_I_WORK_ID}>
@@ -68,7 +95,7 @@ export default function Home() {
         <Steps steps={howIWork.steps} />
         <p className={styles.after}>{howIWork.record}</p>
         <p className={styles.close}>
-          {howIWork.close}
+          {promise}{" "}
           <a href={clientMailto(GENERAL_EMAIL)}>{CLIENT_EMAIL}</a>
         </p>
       </section>
@@ -87,9 +114,7 @@ export default function Home() {
       </section>
 
       <p className={styles.sourceNote}>
-        {sourceNote.before}
-        <Link href={sourceNote.href}>{sourceNote.linkLabel}</Link>
-        {sourceNote.after}
+        <LinkedLine {...sourceNote} />
       </p>
     </div>
   );

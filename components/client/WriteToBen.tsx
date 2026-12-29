@@ -1,25 +1,23 @@
-import type { StartedEmail } from "@/content/client-page";
+import { CLIENT_PROMISE, type StartedEmail, WRITE_LABEL } from "@/content/client-page";
 import { clientMailto } from "@/lib/client-email";
 import { EmailAddress } from "./EmailAddress";
 import styles from "./client.module.css";
 
 /** One way to write: the started email, what happens to it, and the address. */
 export function WriteToBen({
-  action,
   email,
-  promise
+  note = CLIENT_PROMISE
 }: {
-  action: string;
   email: StartedEmail;
-  promise: string;
+  note?: string;
 }) {
   return (
     <>
       <div className={styles.go}>
         <a className={styles.button} href={clientMailto(email)}>
-          {action}
+          {WRITE_LABEL}
         </a>
-        <p>{promise}</p>
+        <p>{note}</p>
       </div>
       <EmailAddress />
     </>

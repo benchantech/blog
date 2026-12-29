@@ -14,6 +14,7 @@ import {
   RESULT_STEPS,
   type StartedEmail
 } from "@/content/client-page";
+import { CLIENT_WORDS } from "@/content/client-words";
 import { clientNav, writeToBenCta } from "@/content/nav";
 import { clientMailto } from "@/lib/client-email";
 
@@ -26,7 +27,7 @@ import { clientMailto } from "@/lib/client-email";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative: string): string => readFileSync(path.join(repoRoot, relative), "utf8");
-const source = read("content/client-page.ts");
+const source = read("content/client-page.ts") + read("content/client-words.ts");
 
 const emails: readonly StartedEmail[] = [
   GENERAL_EMAIL,
@@ -60,12 +61,12 @@ test("every started email goes to the one address and asks two lines at most", (
   for (const email of emails) {
     const url = new URL(clientMailto(email));
     assert.equal(url.pathname, CLIENT_EMAIL);
-    assert.equal(url.searchParams.get("subject"), email.subject);
-    const blanks = email.lines.filter((line) => line.endsWith(": "));
+    assert.equal(url.searchParams.get("subject"), email.subject.replaceAll("’", "'"));
+    const blanks = email.lines.filter((line) => line.endsWith(" "));
     assert.ok(blanks.length <= 2, `${email.subject} asks for ${blanks.length} lines`);
-    assert.ok(blanks.some((line) => line.includes("who it's for")), `${email.subject} never asks what they do`);
+    assert.ok(blanks.includes(`${CLIENT_WORDS["email.about"]} `), `${email.subject} never asks what they do`);
   }
-  assert.equal(new Set(emails.map((email) => email.subject)).size, emails.length);
+  assert.equal(new Set(emails.map(clientMailto)).size, emails.length, "two results start the same email");
 });
 
 test("the only address on the client pages is Ben's", () => {
@@ -74,10 +75,10 @@ test("the only address on the client pages is Ben's", () => {
   assert.ok(read("components/client/EmailAddress.tsx").includes("CopyAddress"));
 });
 
-test("every result repeats the promise to answer, and nothing promises speed", () => {
-  const promises = [CLIENT_HOME.promise, CLIENT_HOME.onCall.promise, ...RESULT_STEPS.map((step) => step.promise)];
-  for (const promise of promises) assert.match(promise, /answer.*reasonable|reasonable.*answer/i);
-  assert.equal(new Set(promises).size, promises.length, "one promise is repeated word for word");
+test("one promise to answer stands beside every way to write, and nothing promises speed", () => {
+  assert.match(CLIENT_HOME.promise, /answer.*reasonable|reasonable.*answer/i);
+  assert.equal(CONTACT_PAGE.lede, CLIENT_HOME.promise);
+  assert.ok(read("components/client/WriteToBen.tsx").includes("note = CLIENT_PROMISE"));
 
   const copy = JSON.stringify([CLIENT_HOME, CLIENT_METADATA, CONTACT_PAGE, QUESTION_STEPS, RESULT_STEPS]);
   assert.doesNotMatch(copy, /within (a|an|one|\d+)|same day|\b24\b|business days?|right away I|quickly|guarantee/i);
@@ -103,9 +104,19 @@ test("the page says who makes the move, and tells the rough weeks of the migrati
   assert.match(CLIENT_HOME.howIWork.lede, /I don’t carry out the move/);
   const migration = RESULT_STEPS.find((step) => step.id === "moving-off");
   assert.ok(migration, "the migration answer is gone");
-  const told = migration.caseBody.map((part) => part.text).join(" ");
   assert.match(migration.aside ?? "", /I don’t offer the hands-on move/);
-  assert.match(told, /problems for several weeks/, "the case hides the rough weeks");
+  assert.match(migration.caseText, /problems for several weeks/, "the case hides the rough weeks");
+});
+
+test("every line has a place, and stands once", () => {
+  const used = ["content/client-page.ts", "content/nav.ts", "components/SiteFooter.tsx", "lib/client-email.ts"]
+    .map(read)
+    .join("\n");
+  for (const key of Object.keys(CLIENT_WORDS)) {
+    assert.ok(used.includes(`["${key}"]`) || new RegExp(`\\bW\\.${key}\\b`).test(used), `${key} is shown nowhere`);
+  }
+  const lines = Object.values(CLIENT_WORDS);
+  assert.equal(new Set(lines).size, lines.length, "one line is written twice");
 });
 
 test("the steps still work without script", () => {

@@ -17,7 +17,7 @@ export default function ContactPage() {
         <p className={styles.eyebrow}>{CONTACT_PAGE.eyebrow}</p>
         <h1>{CONTACT_PAGE.heading}</h1>
         <p className={styles.contactLede}>{CONTACT_PAGE.lede}</p>
-        <WriteToBen action={CONTACT_PAGE.action} email={GENERAL_EMAIL} promise={CONTACT_PAGE.promise} />
+        <WriteToBen email={GENERAL_EMAIL} note={CONTACT_PAGE.note} />
         {[helps, other, limits].map((part) => (
           <section key={part.heading}>
             <h2>{part.heading}</h2>

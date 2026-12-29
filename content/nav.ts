@@ -18,7 +18,8 @@
  * `app/layout.tsx`. Nothing here is written in Ben's first person (R10).
  */
 
-import { GENERAL_EMAIL, HOW_I_WORK_ID } from "@/content/client-page";
+import { GENERAL_EMAIL, HOW_I_WORK_ID, WRITE_LABEL } from "@/content/client-page";
+import { CLIENT_WORDS } from "@/content/client-words";
 import { type DestinationId, destinations } from "@/content/site-config";
 import { WYS_NAV_RETIRED } from "@/content/watch-your-step/config";
 import { clientMailto } from "@/lib/client-email";
@@ -156,12 +157,12 @@ export const footerDoors: readonly NavItem[] = destinations.map((destination) =>
  * `researchNav`, which is built from those same inventories.
  */
 export const clientNav: readonly NavItem[] = [
-  { href: `/#${HOW_I_WORK_ID}`, label: "How I work" },
-  { href: "/contact", label: "Contact" }
+  { href: `/#${HOW_I_WORK_ID}`, label: CLIENT_WORDS["menu.how"] },
+  { href: "/contact", label: CLIENT_WORDS["menu.contact"] }
 ];
 
 /** Opens the started email. A plain `<a>`, never a routed link. */
-export const writeToBenCta: NavItem = { href: clientMailto(GENERAL_EMAIL), label: "Write to me" };
+export const writeToBenCta: NavItem = { href: clientMailto(GENERAL_EMAIL), label: WRITE_LABEL };
 
 /** The footer's first group. */
 export const footerClientNav: readonly NavItem[] = [
