@@ -1,3 +1,4 @@
+import { PAGE_DESCRIPTIONS } from "@/content/page-descriptions";
 import { copyrightCurriculumText, rulebookOwnershipText } from "@/content/legal";
 import { type GatedContent, gatedCanonicalText } from "@/lib/wys/content-gate";
 import { LegalProse } from "@/components/LegalProse";
@@ -16,7 +17,9 @@ import { LegalProse } from "@/components/LegalProse";
  */
 
 export const metadata = {
-  title: "Copyright - BenChanTech"
+  title: "Copyright - BenChanTech",
+  description: PAGE_DESCRIPTIONS.copyright,
+  alternates: { canonical: "/copyright" }
 };
 
 function lines(...values: readonly (GatedContent | null)[]): GatedContent[] {

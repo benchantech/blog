@@ -1,7 +1,20 @@
 # Ben Chan Tech — Current State
 
-**Date:** 2026-09-29
-**Branch:** `ai-native-company`
+**Date:** 2026-12-29
+**Branch:** `client-home-page`
+
+## Client page (2026-12-29, ADR 0013)
+
+`/` is the page Ben sends to prospective clients. Its one goal is that a visitor writes to him.
+
+- It opens with a decision tree, and every result ends in an email already started to `ben@benchantech.com`.
+- Ben answers every reasonable email sent to that address, even briefly. No speed is promised.
+- `/contact` makes the same promise.
+- The copy for both pages is in `content/client-page.ts`.
+- The header carries the client menu, and the footer carries every link the header used to.
+- The wording of `/` and `/contact` waits for Ben's stamp: `approvalState.clientPagesStamp`.
+
+The $20 company experiment continues. Everything that stood on `/` is on `/experiments/20-dollar-company`. The sections below describe the experiment and the surfaces around it, and are current except where they give it the home page.
 
 ## Current experiment
 
@@ -11,9 +24,9 @@ The company should use ChatGPT as the primary cognitive and editorial workforce,
 
 ## Current public positioning
 
-Ben Chan Tech is the live operating experiment.
+Ben Chan is an independent technology consultant, and `/` says so. Ben Chan Tech is also a live operating experiment, at `/experiments/20-dollar-company`.
 
-The central question is how much real company work can move from human execution to AI execution while human judgment, provenance, authorship, and accountability remain intact.
+The experiment's central question is how much real company work can move from human execution to AI execution while human judgment, provenance, authorship, and accountability remain intact.
 
 ## Developer Forward
 
@@ -44,14 +57,14 @@ Priority preservation includes:
 
 ## Current build direction
 
-1. Reframe the homepage around the $20 AI-native company experiment.
+1. Keep `/` for clients (ADR 0013), with the $20 experiment on its own page.
 2. Keep Developer Forward as an indexed evidence surface rather than an active paid product.
 3. Keep Lite working without a coupon or upgrade promise.
 4. Preserve harmless legacy surfaces where they can continue accumulating value.
 5. Expand later into self-contained answer surfaces backed by real cases and current experiments.
 6. Avoid adding any paid AI runtime dependency.
 
-## Current implementation status on this branch
+## Implementation status of the `ai-native-company` branch (2026-09-29)
 
 - New AI-native mission content added.
 - New homepage framing added while keeping Developer Forward, Lite, Neon, Upwork/professional evidence, YY Method, YY & Me, Resonant Patterns, and reviewer routes reachable.

@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+import { NEON_METADATA } from "@/content/page-descriptions";
+
+export const metadata: Metadata = {
+  title: NEON_METADATA.title,
+  description: NEON_METADATA.description,
+  alternates: { canonical: "/neon" }
+};
+
 export default function NeonPage() {
   return (
     <section className="detail-page">

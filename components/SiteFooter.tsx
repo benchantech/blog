@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { ByRoute } from "@/components/ByRoute";
+import { CLIENT_PAGE_PATHS } from "@/content/client-page";
+import { footerClientNav, footerDoors, publicLessonZeroCta, researchNav, type NavItem } from "@/content/nav";
 import { stampLabel } from "@/lib/approval-state";
-import { ecosystemNav, footerDoors, publicLessonZeroCta, publicShipNav, type NavItem } from "@/content/nav";
 
 /**
  * Site footer (plan §3.3, §5.4, Phase 5; mockup 4a footer, dc.html:427-430).
@@ -15,10 +17,11 @@ import { ecosystemNav, footerDoors, publicLessonZeroCta, publicShipNav, type Nav
  * yymethod.com are unreachable from mobile chrome. Even if the compact mobile
  * header is rejected, every header link is still reachable from here.
  *
- * Group 3 is §3.3's Reviewers group. It carries the two stakeholder routes AND
- * the bare https://yymethod.com root — the header's tier-2 inventory in full —
- * because that root link would otherwise have no mobile home. The four doors in
- * group 2 render from `content/site-config.ts` `destinations[]`, so those URLs
+ * SINCE 2026-12-29 (ADR 0013) the groups are named for a client: "FOR CLIENTS",
+ * "PUBLISHED WORK", "ELSEWHERE" and "LEGAL". "PUBLISHED WORK" carries everything
+ * the header used to, including /studio, /neon and the bare
+ * https://yymethod.com root, so no link lost its place. The four doors in
+ * "ELSEWHERE" render from `content/site-config.ts` `destinations[]`, so those URLs
  * are preserved by construction; `footerDoorLabel` is the overlay §3.3
  * authorises, never a new field on the pinned config.
  *
@@ -84,12 +87,12 @@ export function SiteFooter() {
 
       <div className="footer-groups">
         <FooterGroup
-          label="THE SHIP"
-          ariaLabel="Ship links"
-          items={[...publicShipNav, ...(publicLessonZeroCta ? [publicLessonZeroCta] : [])]}
+          label="FOR CLIENTS"
+          ariaLabel="Client links"
+          items={[...footerClientNav, ...(publicLessonZeroCta ? [publicLessonZeroCta] : [])]}
         />
-        <FooterGroup label="DOORS" ariaLabel="The four destinations" items={footerDoors} />
-        <FooterGroup label="REVIEWERS" ariaLabel="Reviewer routes" items={ecosystemNav} />
+        <FooterGroup label="PUBLISHED WORK" ariaLabel="Published work" items={researchNav} />
+        <FooterGroup label="ELSEWHERE" ariaLabel="The four destinations" items={footerDoors} />
         <nav className="footer-group" aria-label="Legal and company information">
           <p className="footer-group-label">LEGAL</p>
           {legalLinks.map((link) => (
@@ -100,7 +103,10 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <p className="footer-stamp">Designed first for mobile · {stampLabel()}</p>
+      <p className="footer-stamp">
+        Designed first for mobile ·{" "}
+        <ByRoute paths={CLIENT_PAGE_PATHS} match={stampLabel("client-pages")} otherwise={stampLabel()} />
+      </p>
     </footer>
   );
 }

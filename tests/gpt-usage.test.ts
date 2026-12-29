@@ -52,10 +52,13 @@ test("an update replaces current state and appends history without changing prio
   }
 });
 
-test("the homepage meter renders its operating-cost and observation contract", () => {
+test("the company page meter renders its operating-cost and observation contract", () => {
   const component = readFileSync(path.join(repoRoot, "components/GptUsageMeter.tsx"), "utf8");
-  const homepage = readFileSync(path.join(repoRoot, "app/page.tsx"), "utf8");
-  assert.ok(homepage.includes("<GptUsageMeter />"), "the homepage no longer renders the usage meter");
+  // The meter moved with the rest of the experiment (ADR 0013).
+  const record = readFileSync(path.join(repoRoot, "components/company/CompanyOperatingRecord.tsx"), "utf8");
+  const page = readFileSync(path.join(repoRoot, "app/experiments/20-dollar-company/page.tsx"), "utf8");
+  assert.ok(record.includes("<GptUsageMeter />"), "the operating record no longer renders the usage meter");
+  assert.ok(page.includes("<CompanyOperatingRecord/>"), "the $20 company page no longer renders the operating record");
   assert.ok(component.includes('from "@/content/company/gpt-usage.json"'));
   assert.ok(Number.isInteger(usage.remainingPercent));
   assert.ok(usage.remainingPercent >= 0 && usage.remainingPercent <= 100);

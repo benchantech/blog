@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { claimById } from "@/content/claims";
-import { disclosureApprovalLine } from "@/lib/approval-state";
+import { type StampScope, disclosureApprovalLine } from "@/lib/approval-state";
 import { renderCanonicalText } from "@/lib/canonical-text";
 import styles from "./DisclosureStrip.module.css";
 
@@ -46,10 +46,10 @@ function inlineClaim(id: Parameters<typeof claimById>[0]): string | null {
   return rendered.kind === "text" ? rendered.text : null;
 }
 
-export function DisclosureStrip() {
+export function DisclosureStrip({ scope = "site" }: { scope?: StampScope }) {
   const zeroAi = inlineClaim("zero-ai");
   const aiCrew = inlineClaim("ai-assisted-ben-approved");
-  const approval = disclosureApprovalLine();
+  const approval = disclosureApprovalLine(scope);
   const opening = zeroAi ? splitLead(zeroAi) : null;
 
   return (

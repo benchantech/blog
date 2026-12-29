@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { DEVELOPER_FORWARD_LITE_CURRENT_STATUS } from "@/content/developer-forward/current-status";
 import { AI_NATIVE_COMPANY, EVIDENCE_LINKS } from "@/content/ai-native-company";
 import { canonicalSurfacePaths } from "@/content/canonical-surfaces";
+import { ecosystemNav, publicShipNav, researchNav } from "@/content/nav";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative: string): string => readFileSync(path.join(repoRoot, relative), "utf8");
@@ -179,6 +180,16 @@ test("the major ecosystem authority links remain in source", () => {
   }
 });
 
+test("every link the header used to carry is in the footer", () => {
+  const footer = read("components/SiteFooter.tsx");
+  assert.ok(footer.includes("researchNav"), "the footer no longer renders the published work");
+  const shipped = new Set(researchNav.map((item) => item.href));
+  for (const item of [...publicShipNav, ...ecosystemNav]) {
+    assert.ok(shipped.has(item.href), `${item.href} left the header and is not in the footer`);
+  }
+  assert.ok(shipped.has("/experiments"), "nothing in the chrome leads to the experiments");
+});
+
 test("legal and disclosure routes remain wired into the footer", () => {
   const footer = read("components/SiteFooter.tsx");
   for (const href of ["/privacy", "/terms", "/cookies", "/accessibility", "/ai-disclosure", "/copyright", "/contact"]) {
@@ -201,27 +212,27 @@ test("machine discovery surfaces remain generated from canonical state", () => {
  * hrefs moved to `content/ai-native-company.ts` when the home page's copy was
  * brought under the provenance spine, so grepping the renderer reported a loss
  * where there was none — every destination was linked and serving. The
- * requirement is unchanged: these surfaces stay reachable from `/`.
+ * requirement is unchanged: these surfaces stay reachable from the record, which
+ * moved from `/` to the $20 company page on 2026-12-29 (ADR 0013).
  */
-test("the new homepage keeps professional evidence and reviewer routes reachable", () => {
-  const home = read("app/page.tsx");
+test("the operating record keeps professional evidence and reviewer routes reachable", () => {
+  const record = read("components/company/CompanyOperatingRecord.tsx");
   const linked = new Set([
     ...EVIDENCE_LINKS.map((item) => item.href),
     ...AI_NATIVE_COMPANY.developerForwardLinks.map((item) => item.href)
   ]);
   for (const href of ["/upwork", "/developer-forward", "/developer-forward-lite"]) {
-    assert.ok(linked.has(href), `the home page no longer links ${href}`);
+    assert.ok(linked.has(href), `the operating record no longer links ${href}`);
   }
   // The reviewer block is still rendered, and still named for its heading.
-  assert.ok(home.includes('id="stakeholder-heading"'));
-  assert.ok(home.includes("stakeholderRoutes"));
+  assert.ok(record.includes('id="stakeholder-heading"'));
+  assert.ok(record.includes("stakeholderRoutes"));
 });
 
-test("root metadata keeps the site identity while naming the new experiment", () => {
+test("root metadata keeps the site identity", () => {
   const layout = read("app/layout.tsx");
   assert.ok(layout.includes('metadataBase: new URL("https://benchantech.com")'));
   assert.ok(layout.includes('siteName: "BenChanTech"'));
-  assert.ok(layout.includes("$20 AI-native company experiment"));
   for (const asset of ["/favicon-16x16.png", "/favicon-32x32.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]) {
     assert.ok(layout.includes(asset), `root metadata lost ${asset}`);
   }

@@ -18,8 +18,10 @@
  * `app/layout.tsx`. Nothing here is written in Ben's first person (R10).
  */
 
+import { GENERAL_EMAIL, HOW_I_WORK_ID } from "@/content/client-page";
 import { type DestinationId, destinations } from "@/content/site-config";
 import { WYS_NAV_RETIRED } from "@/content/watch-your-step/config";
+import { clientMailto } from "@/lib/client-email";
 
 export interface NavItem {
   href: string;
@@ -144,3 +146,33 @@ export const footerDoors: readonly NavItem[] = destinations.map((destination) =>
   label: footerDoorLabel(destination.id, destination.eyebrow),
   external: true
 }));
+
+/**
+ * THE HEADER'S MENU, FROM 2026-12-29 (ADR 0013): a client reads the header, so
+ * it carries what a client needs and one way to write to Ben.
+ *
+ * Nothing above lost its place. The links the header used to carry
+ * (`publicShipNav` and `ecosystemNav`) are in the footer on every page, in
+ * `researchNav`, which is built from those same inventories.
+ */
+export const clientNav: readonly NavItem[] = [
+  { href: `/#${HOW_I_WORK_ID}`, label: "How I work" },
+  { href: "/contact", label: "Contact" }
+];
+
+/** Opens the started email. A plain `<a>`, never a routed link. */
+export const writeToBenCta: NavItem = { href: clientMailto(GENERAL_EMAIL), label: "Write to me" };
+
+/** The footer's first group. */
+export const footerClientNav: readonly NavItem[] = [
+  ...clientNav,
+  { href: "/upwork", label: "Upwork profile" }
+];
+
+/** The footer's second group: Ben's published work, and every former header link. */
+export const researchNav: readonly NavItem[] = [
+  ...publicShipNav,
+  { href: "/developer-forward-lite", label: "Developer Forward Lite" },
+  { href: "/experiments", label: "Experiments" },
+  ...ecosystemNav
+];

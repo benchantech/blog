@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { MobileMenuShell } from "@/components/MobileMenuShell";
 import { cx } from "@/components/provenance/cx";
-import { ecosystemNav, publicLessonZeroCta, publicShipNav, type NavItem } from "@/content/nav";
+import { clientNav, publicLessonZeroCta, writeToBenCta, type NavItem } from "@/content/nav";
 import styles from "./SiteHeader.module.css";
 
 /**
  * Site header (plan §3.3, Phase 5; mockup 4a, dc.html:321-325).
+ *
+ * SINCE 2026-12-29 IT RENDERS THE CLIENT MENU (ADR 0013): `clientNav` and one
+ * "Write to me" action, with the tagline under the name. The inventories it used
+ * to render moved to the footer, whole. The notes below explain the elements and
+ * landmarks, which did not change.
  *
  * BOTH nav inventories ship. The artboard draws six ship links and a teal CTA;
  * the live site carries /studio, /neon and the yymethod.com root. R7 forbids
@@ -88,12 +93,15 @@ export function SiteHeader() {
         <span className="brand-mark" aria-hidden="true">
           <img src="/brand-mark.png" alt="" />
         </span>
-        <span>BenChanTech</span>
+        <span>
+          BenChanTech{" "}
+          <small className="brand-tagline">Knowledge compounding</small>
+        </span>
       </Link>
 
       <div className={styles.tiers}>
         <nav className={cx("desktop-nav", styles.ecosystemNav)} aria-label="Primary navigation">
-          {[...publicShipNav, ...ecosystemNav].map((item) => (
+          {clientNav.map((item) => (
             <NavLink item={item} key={item.href} />
           ))}
           {/*
@@ -106,6 +114,9 @@ export function SiteHeader() {
               {publicLessonZeroCta.label}
             </Link>
           ) : null}
+          <a className={styles.write} href={writeToBenCta.href}>
+            {writeToBenCta.label}
+          </a>
         </nav>
       </div>
 
@@ -118,9 +129,12 @@ export function SiteHeader() {
       */}
       <MobileMenuShell className={styles.menu} summaryClassName={styles.menuButton} label="Menu">
         <nav className={styles.menuPanel} aria-label="Mobile navigation">
-          {[...publicShipNav, ...(publicLessonZeroCta ? [publicLessonZeroCta] : []), ...ecosystemNav].map((item) => (
+          {[...clientNav, ...(publicLessonZeroCta ? [publicLessonZeroCta] : [])].map((item) => (
             <NavLink item={item} key={item.href} />
           ))}
+          <a className={styles.write} href={writeToBenCta.href}>
+            {writeToBenCta.label}
+          </a>
         </nav>
       </MobileMenuShell>
     </header>

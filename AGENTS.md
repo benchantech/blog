@@ -6,7 +6,7 @@ Read company/CONSTITUTION.md and company/CURRENT_STATE.md first. Read docs/adr/R
 
 ## Core operating rule
 
-The site is being rebuilt as the public surface of a $20/month AI-native company experiment.
+The home page is for Ben's prospective clients (ADR 0013). The site is also the public surface of a $20/month AI-native company experiment, at `/experiments/20-dollar-company`.
 
 ChatGPT Plus is the only required AI operating expense. Do not introduce a paid AI API, additional AI subscription, agent platform, vector database, AI CMS, or other recurring AI service as a required dependency for the core public site.
 

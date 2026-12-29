@@ -6,6 +6,7 @@ import {
   surfacesInGroup
 } from "@/content/canonical-surfaces";
 import { AI_NATIVE_COMPANY } from "@/content/ai-native-company";
+import { CLIENT_EMAIL, CLIENT_HOME, CLIENT_METADATA } from "@/content/client-page";
 import {
   agentBootstrapText,
   historicalSnapshotInstruction
@@ -26,11 +27,20 @@ export function llmsTxt(): string {
   const lines: string[] = [`# ${TITLE}`, ""];
 
   lines.push(
+    "## Working with Ben Chan",
+    `- ${CLIENT_METADATA.home.description}`,
+    ...CLIENT_HOME.howIWork.steps.map((step) => `- ${step.title}: ${step.body}`),
+    `- Contact: ${CLIENT_EMAIL}`,
+    `- Canonical human node: ${absoluteUrl("/")}`,
+    ""
+  );
+
+  lines.push(
     "## Current company experiment",
     `- Mission: ${AI_NATIVE_COMPANY.lede}`,
     `- Required AI operating expense: ${AI_NATIVE_COMPANY.costRule.label} — ChatGPT Plus is the only required AI workforce expense for the core public company.`,
     `- Operating principle: ${AI_NATIVE_COMPANY.principle}`,
-    `- Canonical human node: ${absoluteUrl("/")}`,
+    `- Canonical human node: ${absoluteUrl("/experiments/20-dollar-company")}`,
     ""
   );
 

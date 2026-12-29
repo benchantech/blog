@@ -1,6 +1,6 @@
 # BenChanTech
 
-Next.js source for [benchantech.com](https://benchantech.com), now being rebuilt as the public operating surface of the Ben Chan Tech $20 AI-native company experiment.
+Next.js source for [benchantech.com](https://benchantech.com), Ben Chan's site for independent technology consulting. The home page is for prospective clients (`docs/adr/0013-the-home-page-is-for-clients.md`). The $20 AI-native company experiment is at `/experiments/20-dollar-company`.
 
 ## Mission
 

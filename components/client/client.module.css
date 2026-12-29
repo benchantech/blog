@@ -1,0 +1,521 @@
+/*
+ * `/` and `/contact` — the client pages (ADR 0013).
+ *
+ * Every colour and radius is a token from `app/globals.css`. Light only, like
+ * the rest of the site: the ink slabs are composition on white, not a theme.
+ *
+ * `--edge` lines full-width bands up with the header, whose container is
+ * `--max` wide with a `--gutter` inside it.
+ */
+
+.page {
+  --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.page :is(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.page :is(h1, h2) {
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.page h2:focus {
+  outline: none;
+}
+
+.page h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.page a {
+  color: var(--accent-text-on-tint);
+}
+
+/* --- what the logo means ------------------------------------------------- */
+
+.page .meaning {
+  padding: 0 var(--edge) 18px;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.why,
+.whyNot {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.whyNot {
+  color: var(--accent-text-on-tint);
+  white-space: nowrap;
+}
+
+/* --- the triage steps ---------------------------------------------------- */
+
+.tree {
+  scroll-margin-top: 0;
+}
+
+/* With script: the open step only. */
+.tree[data-ready] > [data-step]:not([data-open]) {
+  display: none;
+}
+
+/* Without it, or before it runs: `:target` picks the step, and the first screen
+   shows when nothing is targeted. A browser without `:has` shows every step,
+   and the links jump between them. */
+@supports selector(:has(*)) {
+  .tree:not([data-ready]):has(> [data-step]:target) > [data-step]:not(:target) {
+    display: none;
+  }
+
+  .tree:not([data-ready]):not(:has(> [data-step]:target)) > [data-step]:not(.start) {
+    display: none;
+  }
+}
+
+.start {
+  display: grid;
+  background: var(--ink);
+}
+
+.hero {
+  padding: 10px var(--edge) 22px;
+  background: var(--white);
+}
+
+.page .hero h1 {
+  max-width: 12em;
+  font-size: clamp(31px, 4.4vw, 54px);
+}
+
+.page .intro {
+  max-width: 36em;
+  margin-top: 18px;
+  color: var(--body);
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.page .promise {
+  max-width: 32em;
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.page .record {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.ask {
+  padding: 22px var(--edge) 26px;
+  color: var(--white);
+}
+
+.page .ask h2,
+.page .question h2 {
+  font-size: clamp(27px, 3.2vw, 38px);
+}
+
+.page .choices {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.page .choices a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 20px;
+  border-radius: var(--radius-row);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.choices a::after {
+  content: "→" / "";
+  flex: none;
+  color: var(--accent);
+}
+
+.choices a:hover {
+  background: var(--tint-teal);
+}
+
+.page .otherChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  margin-top: 12px;
+}
+
+.page .otherChoices a {
+  padding: 11px 0;
+  color: var(--white);
+  font-size: 16px;
+}
+
+.ask a:focus-visible,
+.question a:focus-visible,
+.band.ink a:focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
+.question,
+.result {
+  padding: 26px var(--edge);
+}
+
+.question {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.question .choices {
+  max-width: 620px;
+}
+
+.page .context {
+  margin: 8px 0 6px;
+  color: var(--body-on-dark);
+}
+
+.page .question .moves a {
+  color: var(--white);
+}
+
+.result {
+  border-block: 1.5px solid var(--border-row);
+}
+
+.page .result h2 {
+  max-width: 18em;
+  font-size: clamp(29px, 4vw, 42px);
+}
+
+.page .situation {
+  margin-bottom: 8px;
+  color: var(--accent-text-on-tint);
+  font-weight: 500;
+}
+
+.sort {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.first,
+.wait {
+  padding: 18px 22px 20px;
+  border-radius: var(--radius-cell);
+}
+
+.first {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.wait {
+  background: var(--tint-teal);
+}
+
+.page .first h3,
+.page .wait h3 {
+  color: var(--accent-on-dark);
+  font-size: 16px;
+}
+
+.page .wait h3 {
+  color: var(--accent-text-on-tint);
+}
+
+.page :is(.first, .wait) p {
+  margin-top: 4px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.case {
+  max-width: 46em;
+  margin-top: 24px;
+}
+
+.page .case p {
+  margin-top: 6px;
+  color: var(--body);
+}
+
+.page .plain {
+  max-width: 44em;
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 19px;
+}
+
+.page .aside {
+  max-width: 44em;
+  margin-top: 12px;
+  color: var(--body);
+}
+
+.page .moves {
+  display: flex;
+  gap: 28px;
+  margin-top: 14px;
+}
+
+.page .moves a {
+  padding: 11px 0;
+  font-size: 16px;
+}
+
+/* --- writing to Ben ------------------------------------------------------ */
+
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 26px;
+}
+
+.page .go p {
+  flex: 1 1 300px;
+  max-width: 36em;
+  color: var(--body);
+}
+
+.page .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font: 600 17px / 1.3 var(--sans);
+  text-decoration: none;
+}
+
+.page .address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  /* Holds the row's height before the copy button appears. */
+  min-height: 45px;
+  margin-top: 4px;
+}
+
+.address a {
+  padding: 9px 0;
+  font-weight: 600;
+}
+
+.copy {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 15px / 1.3 var(--sans);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.said {
+  color: var(--accent-text-on-tint);
+}
+
+/* --- the page below the steps -------------------------------------------- */
+
+.band {
+  padding: clamp(44px, 6vw, 80px) var(--edge);
+}
+
+.page .band h2 {
+  max-width: 18em;
+  font-size: clamp(29px, 4vw, 42px);
+}
+
+.tint {
+  background: var(--tint-teal);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.page .ink a {
+  color: var(--accent-on-dark);
+}
+
+.page .lede {
+  max-width: 36em;
+  margin-top: 18px;
+  color: var(--body-on-dark);
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.5;
+}
+
+.page .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 26px 32px;
+  margin-top: 34px;
+  list-style: none;
+}
+
+.steps li {
+  padding-top: 16px;
+  border-top: 5px solid var(--accent);
+}
+
+.ink .steps li {
+  border-color: var(--accent-on-dark);
+}
+
+.page .steps p {
+  margin-top: 8px;
+  color: var(--body);
+}
+
+.page .ink .steps p {
+  color: var(--body-on-dark);
+}
+
+.page .after {
+  max-width: 44em;
+  margin-top: 28px;
+  color: var(--body-on-dark);
+}
+
+.page .close {
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.about {
+  display: grid;
+  gap: 20px 34px;
+  align-items: center;
+}
+
+.portrait {
+  width: clamp(96px, 15vw, 180px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+}
+
+.page .aboutText > p {
+  max-width: 42em;
+  margin-top: 10px;
+  color: var(--body);
+}
+
+.page .sourceNote {
+  padding: 0 var(--edge) 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* --- /contact ------------------------------------------------------------ */
+
+.contact {
+  padding: 18px var(--edge) 40px;
+}
+
+.page .eyebrow {
+  color: var(--accent-text-on-tint);
+  font: 600 12px / 1.3 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page .contact h1 {
+  margin-top: 10px;
+  font-size: clamp(31px, 4.4vw, 54px);
+}
+
+.page .contactLede {
+  max-width: 34em;
+  margin-top: 18px;
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.5;
+}
+
+.page .contact h2 {
+  margin-top: 36px;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.page .contactText {
+  max-width: 44em;
+  margin-top: 6px;
+  color: var(--body);
+}
+
+@media (min-width: 521px) {
+  .about {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 821px) {
+  .start {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    padding: clamp(18px, 4vw, 60px) clamp(18px, 4vw, 56px) clamp(22px, 4vw, 60px) var(--edge);
+  }
+
+  .ask {
+    padding: clamp(22px, 4vw, 56px) var(--edge) clamp(26px, 4vw, 56px) clamp(18px, 4vw, 56px);
+  }
+
+  .question,
+  .result {
+    padding-block: clamp(26px, 4vw, 60px);
+  }
+}

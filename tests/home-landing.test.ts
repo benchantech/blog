@@ -7,10 +7,25 @@ import { AI_NATIVE_COMPANY, EVIDENCE_LINKS } from "@/content/ai-native-company";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative: string): string => readFileSync(path.join(repoRoot, relative), "utf8");
-const homePage = read("app/page.tsx");
 const layout = read("app/layout.tsx");
 
-const REQUIRED_HOME_DESTINATIONS = [
+/*
+ * THE EXPERIMENT'S RECORD, WHERE IT RENDERS NOW (ADR 0013, 2026-12-29). It
+ * stood on `/` until that became the client page. These checks follow it to
+ * /experiments/20-dollar-company, and the first one holds that page to it.
+ * `/` has its own checks, in tests/client-page.test.ts.
+ */
+const companyPage = read("app/experiments/20-dollar-company/page.tsx");
+const operatingRecord = read("components/company/CompanyOperatingRecord.tsx");
+
+test("the $20 company page renders the whole operating record", () => {
+  assert.ok(companyPage.includes("<CompanyOperatingRecord/>"));
+  for (const part of ["costRule", "experiment.experiment", "operatingModel", "evidence", "questions", "reviewers", "principle"]) {
+    assert.ok(operatingRecord.includes(part), `the operating record lost ${part}`);
+  }
+});
+
+const REQUIRED_RECORD_DESTINATIONS = [
   "/developer-forward",
   "/developer-forward-lite",
   "/neon",
@@ -19,9 +34,9 @@ const REQUIRED_HOME_DESTINATIONS = [
   "https://benchanviolin.substack.com"
 ] as const;
 
-test("the homepage is driven by the canonical AI-native company content record", () => {
-  assert.ok(homePage.includes('from "@/content/ai-native-company"'));
-  assert.ok(homePage.includes("AI_NATIVE_COMPANY"));
+test("the operating record is driven by the canonical AI-native company content record", () => {
+  assert.ok(operatingRecord.includes('from "@/content/ai-native-company"'));
+  assert.ok(operatingRecord.includes("AI_NATIVE_COMPANY"));
   assert.ok(AI_NATIVE_COMPANY.heading.includes("$20"));
   /*
    * THE CLAIM, WHEREVER THE RECORD MAKES IT (2026-09-10). This named
@@ -34,7 +49,7 @@ test("the homepage is driven by the canonical AI-native company content record",
    */
   assert.ok(
     AI_NATIVE_COMPANY.lede.includes("only required AI operating expense"),
-    "the home page no longer states the one-required-expense claim"
+    "the operating record no longer states the one-required-expense claim"
   );
   assert.ok(
     AI_NATIVE_COMPANY.costRule.body.includes("one ChatGPT Plus subscription"),
@@ -57,20 +72,20 @@ test("the homepage is driven by the canonical AI-native company content record",
  * them. A guard that names a LOCATION goes stale every time content moves; one
  * that names a PROPERTY does not.
  */
-test("the homepage preserves the load-bearing public evidence destinations", () => {
+test("the operating record preserves the load-bearing public evidence destinations", () => {
   const shipped = new Set([
     ...EVIDENCE_LINKS.map((item) => item.href),
     ...AI_NATIVE_COMPANY.developerForwardLinks.map((item) => item.href)
   ]);
-  for (const destination of REQUIRED_HOME_DESTINATIONS) {
-    assert.ok(shipped.has(destination), `home no longer exposes ${destination}`);
+  for (const destination of REQUIRED_RECORD_DESTINATIONS) {
+    assert.ok(shipped.has(destination), `the operating record no longer exposes ${destination}`);
   }
   // …and the page renders the arrays, so a destination cannot survive in the
   // content while quietly leaving the screen.
-  assert.ok(homePage.includes("EVIDENCE_LINKS"), "the home page no longer renders the evidence links");
+  assert.ok(operatingRecord.includes("EVIDENCE_LINKS"), "the operating record no longer renders the evidence links");
   assert.ok(
-    homePage.includes("developerForwardLinks"),
-    "the home page no longer renders the Developer Forward links"
+    operatingRecord.includes("developerForwardLinks"),
+    "the operating record no longer renders the Developer Forward links"
   );
 });
 
@@ -78,8 +93,8 @@ test("Developer Forward is preserved as evidence and Lite remains directly reach
   assert.ok(AI_NATIVE_COMPANY.developerForward.body.includes("discontinued"));
   assert.ok(AI_NATIVE_COMPANY.developerForward.body.includes("Developer Forward Lite remains available"));
   const hrefs = AI_NATIVE_COMPANY.developerForwardLinks.map((item) => item.href);
-  assert.ok(hrefs.includes("/developer-forward"), "Developer Forward is no longer linked from the home page");
-  assert.ok(hrefs.includes("/developer-forward-lite"), "Lite is no longer directly reachable from the home page");
+  assert.ok(hrefs.includes("/developer-forward"), "Developer Forward is no longer linked from the operating record");
+  assert.ok(hrefs.includes("/developer-forward-lite"), "Lite is no longer directly reachable from the operating record");
 });
 
 test("the company experiment names evidence and intervention measures", () => {
@@ -88,8 +103,11 @@ test("the company experiment names evidence and intervention measures", () => {
   assert.ok(AI_NATIVE_COMPANY.experiment.measures.some((item) => item.includes("traceable to real evidence")));
 });
 
-test("the root metadata describes the AI-native company experiment", () => {
-  assert.ok(layout.includes("$20 AI-native company experiment"));
-  assert.ok(layout.includes("only required AI operating expense"));
+test("the root metadata describes the consultant and shares no title of its own", () => {
+  assert.ok(layout.includes("title: CLIENT_METADATA.home.title"));
   assert.ok(layout.includes('metadataBase: new URL("https://benchantech.com")'));
+  assert.equal(layout.includes("$20"), false, "the experiment's title is back on every page");
+  // A share title or description here would be inherited by every page.
+  const share = layout.slice(layout.indexOf("openGraph: {"), layout.indexOf("icons: {"));
+  assert.equal(/title:|description:|url:/.test(share), false, "the root layout sets share text that every page inherits");
 });

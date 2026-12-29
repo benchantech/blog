@@ -1,25 +1,30 @@
-export const metadata = {
-  title: "Contact - BenChanTech"
+import type { Metadata } from "next";
+import { WriteToBen } from "@/components/client/WriteToBen";
+import styles from "@/components/client/client.module.css";
+import { CLIENT_METADATA, CONTACT_PAGE, GENERAL_EMAIL } from "@/content/client-page";
+
+export const metadata: Metadata = {
+  title: CLIENT_METADATA.contact.title,
+  description: CLIENT_METADATA.contact.description,
+  alternates: { canonical: "/contact" }
 };
 
 export default function ContactPage() {
+  const { helps, other, limits } = CONTACT_PAGE;
   return (
-    <article className="detail-page legal-page">
-      <p className="eyebrow">Contact</p>
-      <h1>Contact Ben Chan Tech LLC</h1>
-      <p>For company, accessibility, copyright, privacy, or educational inquiries, contact:</p>
-      <p>
-        <a className="detail-link" href="mailto:ben@benchantech.com">
-          ben@benchantech.com
-        </a>
-      </p>
-      <h2>Response times</h2>
-      <p>Replies are not guaranteed and may take several business days or longer depending on availability.</p>
-      <h2>Support limits</h2>
-      <p>
-        This contact address is not for emergencies, urgent security incidents, medical issues, or individualized
-        professional advice. Use appropriate qualified services for urgent or high-stakes needs.
-      </p>
-    </article>
+    <div className={styles.page}>
+      <article className={styles.contact}>
+        <p className={styles.eyebrow}>{CONTACT_PAGE.eyebrow}</p>
+        <h1>{CONTACT_PAGE.heading}</h1>
+        <p className={styles.contactLede}>{CONTACT_PAGE.lede}</p>
+        <WriteToBen action={CONTACT_PAGE.action} email={GENERAL_EMAIL} promise={CONTACT_PAGE.promise} />
+        {[helps, other, limits].map((part) => (
+          <section key={part.heading}>
+            <h2>{part.heading}</h2>
+            <p className={styles.contactText}>{part.body}</p>
+          </section>
+        ))}
+      </article>
+    </div>
   );
 }

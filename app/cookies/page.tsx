@@ -1,3 +1,4 @@
+import { PAGE_DESCRIPTIONS } from "@/content/page-descriptions";
 import Link from "next/link";
 import { claimById } from "@/content/claims";
 import { aggregateNotBuiltText, cookiesBrowserStorageText } from "@/content/legal";
@@ -29,7 +30,9 @@ import { LegalProse } from "@/components/LegalProse";
  */
 
 export const metadata = {
-  title: "Cookie Notice - BenChanTech"
+  title: "Cookie Notice - BenChanTech",
+  description: PAGE_DESCRIPTIONS.cookies,
+  alternates: { canonical: "/cookies" }
 };
 
 function lines(...values: readonly (GatedContent | null)[]): GatedContent[] {

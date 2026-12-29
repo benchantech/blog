@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { ByRoute } from "@/components/ByRoute";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { DisclosureStrip } from "@/components/DisclosureStrip";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CLIENT_METADATA, CLIENT_PAGE_PATHS } from "@/content/client-page";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -23,15 +25,15 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BenChanTech — the $20 AI-native company experiment",
-  description:
-    "Ben Chan Tech is a live experiment in how far one person can push AI execution while keeping human judgment, provenance, and accountability intact, using ChatGPT Plus as the only required AI operating expense.",
+  title: CLIENT_METADATA.home.title,
+  description: CLIENT_METADATA.home.description,
   metadataBase: new URL("https://benchantech.com"),
+  /*
+   * No title, description or address here. Next fills the share title and
+   * description from each page's own, but only where none is inherited: the ones
+   * that stood here put the company experiment on every link preview on the site.
+   */
   openGraph: {
-    title: "BenChanTech — the $20 AI-native company experiment",
-    description:
-      "A real company testing how much work AI can carry on one required $20/month AI subscription while human judgment stays authoritative.",
-    url: "https://benchantech.com",
     siteName: "BenChanTech",
     type: "website"
   },
@@ -53,7 +55,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />
         <main id="main">{children}</main>
-        <DisclosureStrip />
+        <ByRoute
+          paths={CLIENT_PAGE_PATHS}
+          match={<DisclosureStrip scope="client-pages" />}
+          otherwise={<DisclosureStrip />}
+        />
         <SiteFooter />
         <GoogleAnalytics />
         <ConsentBanner />

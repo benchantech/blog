@@ -90,6 +90,13 @@
 
 .tiers .ecosystemNav a {
   color: var(--muted);
+  white-space: nowrap;
+}
+
+.tiers .ecosystemNav .write,
+.menuPanel .write {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* --- compact mobile header (NEW/unapproved, Q9) --------------------------- */

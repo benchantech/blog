@@ -1,3 +1,4 @@
+import { PAGE_DESCRIPTIONS } from "@/content/page-descriptions";
 import Link from "next/link";
 import { claimById } from "@/content/claims";
 import {
@@ -36,7 +37,9 @@ import { LegalProse } from "@/components/LegalProse";
  */
 
 export const metadata = {
-  title: "Privacy Policy - BenChanTech"
+  title: "Privacy Policy - BenChanTech",
+  description: PAGE_DESCRIPTIONS.privacy,
+  alternates: { canonical: "/privacy" }
 };
 
 function lines(...values: readonly (GatedContent | null)[]): GatedContent[] {

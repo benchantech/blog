@@ -1,3 +1,4 @@
+import { PAGE_DESCRIPTIONS } from "@/content/page-descriptions";
 import Link from "next/link";
 import { claimById } from "@/content/claims";
 import { currentSiteBehaviorText } from "@/content/legal";
@@ -29,7 +30,9 @@ import { LegalProse } from "@/components/LegalProse";
  */
 
 export const metadata = {
-  title: "AI Disclosure - BenChanTech"
+  title: "AI Disclosure - BenChanTech",
+  description: PAGE_DESCRIPTIONS.aiDisclosure,
+  alternates: { canonical: "/ai-disclosure" }
 };
 
 function lines(...values: readonly (GatedContent | null)[]): GatedContent[] {

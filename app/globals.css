@@ -290,13 +290,31 @@ main {
   min-height: 44px;
 }
 
+.brand-tagline {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font: 400 14px / 1.2 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Large enough to see both forks: the client page explains them beside it. */
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
+  /* The file has clear space around the mark; this lines the mark up with the text below. */
+  margin-left: -8px;
   overflow: hidden;
   border-radius: var(--radius-row);
+}
+
+@media (max-width: 350px) {
+  .brand-tagline {
+    white-space: normal;
+  }
 }
 
 .brand-mark img {
@@ -1136,6 +1154,7 @@ main {
   .site-header {
     min-height: 66px;
     padding-block: 14px;
+    gap: 12px;
   }
 
   .desktop-nav {
@@ -1143,8 +1162,9 @@ main {
   }
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 52px;
+    height: 52px;
+    margin-left: -7px;
   }
 
   .hero {

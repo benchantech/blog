@@ -447,7 +447,11 @@ test("mode 2: every styles.<key> resolves to a class in its sibling .module.css"
   // deliberately measured total from 76 to 77.
   // The experiment and answer-surface renderers add two more shared module
   // imports, taking the deliberately measured total from 77 to 79.
-  assert.equal(modulesChecked, 79, "CSS Module imports across app/ and components/ — update deliberately");
+  // The client pages (ADR 0013) take it from 79 to 84: `components/client/` adds
+  // five components on one shared module (CopyAddress, EmailAddress, Triage,
+  // TriageSteps, WriteToBen). `app/page.tsx` gave up its import and
+  // `CompanyOperatingRecord.tsx` took it over, which moves the figure by zero.
+  assert.equal(modulesChecked, 84, "CSS Module imports across app/ and components/ — update deliberately");
 });
 
 /* -------------------------------------------------------------------------- */

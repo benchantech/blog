@@ -93,6 +93,8 @@ test("nothing is stamped, and the stamp is a record type rather than a string", 
   assert.equal(approvalState.stamp, null);
   assert.equal(isStamped(), false);
   assert.equal(stampLabel(), "Not yet stamped");
+  assert.equal(approvalState.clientPagesStamp, null, "only Ben can stamp the client pages");
+  assert.equal(stampLabel("client-pages"), "Not yet stamped");
   assert.equal(stampStateLine(), "captain's stamp: not yet stamped");
 });
 

@@ -67,6 +67,14 @@ export interface KeelRecord {
 export const approvalState = {
   /** null renders the unstamped line. */
   stamp: null as CaptainsStamp | null,
+  /**
+   * The stamp for the client pages alone (`CLIENT_PAGE_PATHS`; ADR 0013).
+   *
+   * Separate from `stamp`, because approving the words on two pages says
+   * nothing about the rest of the site. Only Ben can make it: null until he
+   * approves the wording of `/` and `/contact`.
+   */
+  clientPagesStamp: null as CaptainsStamp | null,
   /** null renders "none yet". */
   lastCaptainsRound: null as CaptainsRound | null,
   /** null renders "0 pending". */
@@ -85,9 +93,16 @@ export const approvalState = {
 /* Rendered forms — every governance string on the site comes from here.      */
 /* -------------------------------------------------------------------------- */
 
+/** Which pages a stamp speaks for. */
+export type StampScope = "site" | "client-pages";
+
+function stampFor(scope: StampScope): CaptainsStamp | null {
+  return scope === "client-pages" ? (approvalState.clientPagesStamp ?? approvalState.stamp) : approvalState.stamp;
+}
+
 /** The `4a` footer's right-hand half and the mobile footer's stamp line. */
-export function stampLabel(): string {
-  const stamp = approvalState.stamp;
+export function stampLabel(scope: StampScope = "site"): string {
+  const stamp = stampFor(scope);
   if (!stamp) return "Not yet stamped";
   return `Stamped ${stamp.approvedAt} · ${stamp.approvedBy}`;
 }
@@ -189,7 +204,10 @@ export interface DisclosureApprovalLine {
   linkLabel: string | null;
 }
 
-export function disclosureApprovalLine(): DisclosureApprovalLine {
+export function disclosureApprovalLine(scope: StampScope = "site"): DisclosureApprovalLine {
+  if (scope === "client-pages" && approvalState.clientPagesStamp) {
+    return { text: "Every word on this page was approved by Ben.", href: null, linkLabel: null };
+  }
   if (!approvalState.stamp) {
     return {
       text: "Nothing here is published as Ben's position until he stamps it.",

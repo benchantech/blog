@@ -1,3 +1,4 @@
+import { PAGE_DESCRIPTIONS } from "@/content/page-descriptions";
 import {
   accessibilityContrastText,
   accessibilityMediaText,
@@ -34,7 +35,9 @@ import { LegalProse } from "@/components/LegalProse";
  */
 
 export const metadata = {
-  title: "Accessibility Statement - BenChanTech"
+  title: "Accessibility Statement - BenChanTech",
+  description: PAGE_DESCRIPTIONS.accessibility,
+  alternates: { canonical: "/accessibility" }
 };
 
 function lines(...values: readonly (GatedContent | null)[]): GatedContent[] {
