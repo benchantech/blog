@@ -9,9 +9,10 @@
  * inventory records already in this repository; build or buy is question page
  * case 18; the migration, the old system and the supply chain company were given
  * by Ben on 2026-12-29. In the migration, Ben wrote the checklist and helped the
- * team with testing and the switch. The kinds of system are from that migration,
- * the inventory record, and Developer Forward Lite cases 2 and 3. The Upwork
- * figures are the profile as it stood in September 2026, and the page says so. Do not add a case, a figure or a client name that Ben
+ * team with testing and the switch. The kinds of system are the ones Ben
+ * confirmed the same day: kinds only, with no product or brand names. The Upwork
+ * figures are the profile as it stood in September 2026, and the page says so.
+ * Do not add a case, a figure or a client name that Ben
  * has not given.
  *
  * WHAT THE PAGE PROMISES, AND WHAT IT DOES NOT. Ben answers every reasonable
@@ -194,7 +195,7 @@ export const CLIENT_HOME = {
     heading: "It’s just me",
     portraitAlt: "Ben Chan",
     body: [
-      "A migration takes someone who can understand both sides. My past clients ran e-commerce admin, stock and payment systems, and a mobile app fed by other companies’ product data.",
+      "A migration takes someone who can understand both sides. I’ve worked, at different depths, with online stores, stock, payments, customer and accounting tools, custom PHP systems, and businesses that run on spreadsheets.",
       "I’ve been programming for about 35 years, working through Upwork for more than 10, and teaching violin in public since 2007. I’m also conversant and literate in Mandarin, thanks in large part to a good tutor.",
       "I work with companies that depend on old systems or on what a few people know, and with independent experts. If you’re wondering whether your problem is worth an email, send it."
     ]
